@@ -1,0 +1,42 @@
+---
+- name: Test IOS Facts
+  hosts: routers
+  tasks:
+    - debug:
+        var: ansible_facts
+
+    - name: Gather IOS Facts 02
+      ios_facts:
+        gather_subset: all
+      register: all_subset
+
+    - name: Print Subset all 03
+      debug:
+        var: all_subset
+
+    - name: Print Subset all 04
+      ios_facts:
+        gather_subset: hardware
+      register: hw
+    - name: Print HW
+      debug:
+        var: hw
+
+    - name: Print Subset all 05
+      ios_facts:
+        gather_subset: interfaces
+      register: int
+    - name: Print interfaces
+      debug:
+        var: int
+
+    - name: Get CPU utilization 06
+      ios_command:
+        commands:
+           - show processes cpu | include CPU utilization
+      register: cpu_output
+
+    - name: Show CPU
+      debug:
+        var: cpu_output.stdout[0]
+
