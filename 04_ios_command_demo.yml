@@ -1,0 +1,31 @@
+---
+- name: Cisco IOS Command Demo
+  hosts: routers
+
+
+  tasks:
+    - name: Execute show commands
+      ios_command:
+        commands:
+          - show run
+          - show ip int brief
+      register: sh_outputs
+
+    - debug:
+        msg: "{{sh_outputs.stdout_lines}}"
+ #       var: sh_outputs
+
+
+    - name: Check Conditions
+      ios_command:
+        commands:
+          - show run
+          - show ip int brie
+        match: any
+        wait_for: 
+          - result[0] contains description to Core
+          - result[1] contains FastEthernet0/0
+      
+
+
+
