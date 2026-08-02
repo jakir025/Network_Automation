@@ -1,0 +1,35 @@
+---
+- name: IOS Config Demo
+  hosts: routers 
+
+  tasks:
+    - name: Config Mode Command
+      ios_config:
+        lines:
+          - ip domain name test.Command
+
+    - name: Config interface with IP
+      ios_config:
+        parents: interface FastEthernet1/0
+        lines:
+          - ip address 3.3.3.3 255.255.255.0
+          - description Acsible_Config
+        diff_against: startup
+        save_when: modified
+
+
+    - name: Config interface with IP
+      ios_config:
+        parents: '{{ item }}'
+        lines:
+          - description backup_int
+
+        after:
+          - no shutdown
+        save_when: modified
+
+      with_items:
+        - interface FastEthernet1/0
+        - interface FastEthernet2/0
+
+
